@@ -38,7 +38,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Packages to Load
 %% Text and Math Environment Packages
 \RequirePackage{csquotes} %Package to Facilities Quotations
-\RequirePackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\RequirePackage[backend=biber, style=ieee, sorting=nyt]{biblatex}
 \RequirePackage[english]{babel} %Multilingual Support Must Load the First
 % \RequirePackage[utf8]{inputenc} %utf8 Support. Preloaded in Distribution
 \RequirePackage[T1]{fontenc} %Better Font Encoding for T1 Type Font
@@ -53,6 +53,7 @@
 % \let\openbox\undefined %Fix Some Font Issues
 \RequirePackage{bm} %Boldface Math, Load after Other Math Font Packages
 \RequirePackage{mleftright} %Fixes Some Annoying Spacing Issues
+\RequirePackage{siunitx}
 \RequirePackage{microtype} %Better Font Spacing
 
 %% Table Packages
@@ -83,7 +84,7 @@
 \RequirePackage{orcidlink}
 \RequirePackage{fontawesome}
 % \RequirePackage{hyperref} %Beamer Has This by Default.
-% \RequirePackage{cleveref} %Must Load at the end. Conflict with Beamer
+% \RequirePackage[capitalise]{cleveref} %Must Load at the end. Conflict with Beamer
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Putting the background image in the frames
