@@ -9,44 +9,47 @@
 \DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
 
 %%%% math operators naming
-\DeclareMathOperator{\argmax}{\textnormal{argmax}}
-\DeclareMathOperator{\argmin}{\textnormal{argmin}}
-\DeclareMathOperator{\tr}{\textnormal{tr}}
-\DeclareMathOperator{\eig}{\textnormal{eig}}
-\DeclareMathOperator{\sgn}{\textnormal{sgn}}
+\DeclareMathOperator*{\argmax}{{argmax}}
+\DeclareMathOperator*{\argmin}{{argmin}}
+\DeclareMathOperator{\tr}{{tr}}
+\DeclareMathOperator{\eig}{{eig}}
+\DeclareMathOperator{\sgn}{{sgn}}
 % \let\det\relax % "Undefine" \det
-% \DeclareMathOperator{\det}{\textnormal{det}} % already defined in mathtools
-\DeclareMathOperator{\diag}{\textnormal{diag}}
-\DeclareMathOperator{\rank}{\textnormal{rank}}
-\DeclareMathOperator{\Vol}{\textnormal{Vol}}   % volume
-\DeclareMathOperator{\Surf}{\textnormal{Surf}} % surface area
-\DeclareMathOperator{\dom}{\textnormal{dom}}
-\DeclareMathOperator{\aff}{\textnormal{aff}}
-\DeclareMathOperator{\dist}{\textnormal{dist}}
-\DeclareMathOperator{\epi}{\textnormal{epi}}
-\DeclareMathOperator{\cl}{\textnormal{cl}}
-\DeclareMathOperator{\ri}{\textnormal{ri}}
-\DeclareMathOperator{\im}{\textnormal{im}}
-\DeclareMathOperator{\st}{\textnormal{S.T.}}
-\DeclareMathOperator{\prox}{\textnormal{prox}}
-\DeclareMathOperator{\proj}{\textnormal{proj}}
+% \DeclareMathOperator{\det}{{det}} % already defined in mathtools
+\DeclareMathOperator{\diag}{{diag}}
+\DeclareMathOperator{\rank}{{rank}}
+\DeclareMathOperator{\Vol}{{Vol}}   % volume
+\DeclareMathOperator{\Surf}{{Surf}} % surface area
+\DeclareMathOperator{\dom}{{dom}}
+\DeclareMathOperator{\aff}{{aff}}
+\DeclareMathOperator{\dist}{{dist}}
+\DeclareMathOperator{\epi}{{epi}}
+\DeclareMathOperator{\cl}{{cl}}
+\DeclareMathOperator{\ri}{{ri}}
+\DeclareMathOperator{\im}{{im}}
+\DeclareMathOperator{\st}{{S.T.}}
+\DeclareMathOperator{\prox}{{prox}}
+\DeclareMathOperator{\proj}{{proj}}
+\DeclareMathOperator{\rect}{{rect}}
 
 %%%% Transforms! -- requires mathtools package
-\newcommand*{\LapTrans}{\xleftrightarrow{\mathcal{L}}}
-\newcommand*{\ZTrans}{\xleftrightarrow{\mathcal{Z}}}
-\newcommand*{\CTFS}{\xleftrightarrow{\textnormal{CTFS}}}
-\newcommand*{\CTFT}{\xleftrightarrow{\textnormal{CTFT}}}
-\newcommand*{\DTFS}{\xleftrightarrow{\textnormal{DTFS}}}
-\newcommand*{\DTFT}{\xleftrightarrow{\textnormal{DTFT}}}
+\newcommand*{\LapTrans}{\;\xleftrightarrow{\mathcal{L}}\;}
+\newcommand*{\ZTrans}{\;\xleftrightarrow{\mathcal{Z}}\;}
+\newcommand*{\CTFS}{\;\xleftrightarrow{\textnormal{CTFS}}\;}
+\newcommand*{\CTFT}{\;\xleftrightarrow{\textnormal{CTFT}}\;}
+\newcommand*{\DTFS}{\;\xleftrightarrow{\textnormal{DTFS}}\;}
+\newcommand*{\DTFT}{\;\;\xleftrightarrow{\textnormal{DTFT}}\;}
 
 %%%% vector font
 \let\vec\relax
-\DeclareMathOperator{\vec}{\textnormal{vec}}
+\DeclareMathOperator{\vec}{{vec}}
 \let\oldcomplement\complement
 \renewcommand*{\complement}{\!^{\mathsf{c}}}
+% \newcommand*{\trn}{\!^{\!\intercal}}
 \newcommand*{\trn}{\!^{\mathsf{T}}}
+% \newcommand*{\coj}{\!^{\dag}} % Text Mode Symbol, Should not be used
+% \newcommand*{\coj}{\!^{\dagger}}
 \newcommand*{\hmt}{\!^{\mathsf{H}}}
-\newcommand*{\coj}{\!^{*}}
 \newcommand*{\inv}{\!^{-1}}
 
 %%%% number systems
@@ -58,18 +61,17 @@
 \DeclareMathOperator{\Q}{\mathbb{Q}}
 
 %%%% STATISTICS AND PROBABILITY
-\DeclareMathOperator{\Var}{\textnormal{Var}}
-\DeclareMathOperator{\Cov}{\textnormal{Cov}}
-\DeclareMathOperator{\Corr}{\textnormal{Corr}}
-\DeclareMathOperator{\MSE}{\textnormal{MSE}}
-\DeclareMathOperator{\MSD}{\textnormal{MSD}}
-\DeclareMathOperator{\NSD}{\textnormal{NSD}}
+\DeclareMathOperator{\Var}{{Var}}
+\DeclareMathOperator{\Cov}{{Cov}}
+\DeclareMathOperator{\Corr}{{Corr}}
+\DeclareMathOperator{\MSE}{{MSE}}
+\DeclareMathOperator{\MSD}{{MSD}}
+\DeclareMathOperator{\NSD}{{NSD}}
 
-\let\oldP\P
-\renewcommand*{\P}[1]{\mathbb{P}\parens*{#1}}
-\newcommand*{\condP}[2]{\mathbb{P}\parens*{#1 \mid #2}}
 \newcommand*{\E}[1]{\mathbb{E}\bracks*{#1}}
 \newcommand*{\condE}[2]{\mathbb{E}\bracks*{#1 \mid #2}}
+\renewcommand*{\P}[1]{\mathbb{P}\parens*{#1}}
+\newcommand*{\condP}[2]{\mathbb{P}\parens*{#1 \mid #2}}
 
 \DeclareMathOperator{\Berv}{\mathsf{Ber}}
 \DeclareMathOperator{\Univ}{\mathsf{Unif}}
@@ -77,11 +79,11 @@
 \DeclareMathOperator{\Poiv}{\mathsf{Poisson}}
 \DeclareMathOperator{\Gamv}{\mathsf{Gamma}}
 \DeclareMathOperator{\Dirv}{\mathsf{Dir}}
-\DeclareMathOperator{\Mulv}{\mathsf{MultN}}
+\DeclareMathOperator{\Mulv}{\mathsf{Mult}}
 \DeclareMathOperator{\Betv}{\mathsf{Beta}}
 \DeclareMathOperator{\Geov}{\mathsf{Geo}}
 \DeclareMathOperator{\Binv}{\mathsf{Bin}}
-\DeclareMathOperator{\Negv}{\mathsf{NegB}}
+\DeclareMathOperator{\Negv}{\mathsf{NB}}
 \DeclareMathOperator{\Lapv}{\mathsf{Lap}}
 \DeclareMathOperator{\Gauv}{\mathsf{N}}
 \DeclareMathOperator{\Weiv}{\mathsf{Weibull}}
@@ -107,23 +109,29 @@
 \DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
 \def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
 
-\def\eg{\emph{e.g}\onedot}  \def\Eg{\emph{E.g}\onedot}
-\def\ie{\emph{i.e}\onedot}  \def\Ie{\emph{I.e}\onedot}
-\def\cf{\emph{cf}\onedot}   \def\Cf{\emph{Cf}\onedot}
-\def\etc{\emph{etc}\onedot} \def\vs{\emph{vs}\onedot}
-\def\wrt{w.r.t\onedot}      \def\dof{d.o.f\onedot}
-\def\iid{i.i.d\onedot}      \def\wolog{w.l.o.g\onedot}
+\def\eg{\emph{e.g}\onedot} \def\Eg{\emph{E.g}\onedot}
+\def\ie{\emph{i.e}\onedot} \def\Ie{\emph{I.e}\onedot}
+\def\cf{\emph{cf}\onedot} \def\Cf{\emph{Cf}\onedot}
+\def\etc{\emph{etc}\onedot}
+\def\vs{\emph{vs}\onedot}
+\def\wrt{w.r.t\onedot}
+\def\dof{d.o.f\onedot}
+\def\iid{i.i.d\onedot}
+\def\wolog{w.l.o.g\onedot}
 \def\etal{\emph{et al}\onedot}
-\def\aka{\emph{a.k.a}\onedot} % Only new one
+\def\whp{w.h.p\onedot}
+\def\aka{\emph{a.k.a}\onedot}
 \makeatother
 
 %%%% Trigeonometric
-\DeclareMathOperator{\sinc}{\textnormal{sinc}}
+\DeclareMathOperator{\sinc}{{sinc}}
 
-%%%% Boldface Math
-%Using \bm for \mathbf
-\let\oldmathbf\mathbf
-\let\mathbf\bm
+%%%% Algorithm
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\newcommand\redout{\bgroup\markoverwith{\textcolor{red}{\rule[.5ex]{2pt}{0.4pt}}}\ULon}
+\newcommand{\edit}[2]{\redout{#1}{~\textcolor{blue}{#2}}}
 
 %%%% A box fill the rest of the page
 \newtcolorbox{stretchbox}[1][]{

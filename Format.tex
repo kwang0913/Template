@@ -1,37 +1,50 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Packages to Load
 %% Text and Math Environment Packages
 \RequirePackage{csquotes} %Package to Facilities Quotations
-\RequirePackage[backend=biber, style=ieee, sorting=nyt]{biblatex}
-\RequirePackage[english]{babel} %Multilingual Support Must Load the First
+% \RequirePackage[backend=biber, style=ieee, sorting=ynt]{biblatex} % Conflict with IEEE reference formating
+\RequirePackage[noadjust]{cite} % IEEE uses this
+% \RequirePackage[english]{babel} % Do not use with IEEE, causing wrong figure naming
 % \RequirePackage[utf8]{inputenc} %utf8 Support. Preloaded in Distribution
 \RequirePackage[T1]{fontenc} %Better Font Encoding for T1 Type Font
 \RequirePackage[shortlabels, inline]{enumitem} %Conflict with Beamer
-\RequirePackage[svgnames]{xcolor} %Beamer Has This by Default
+\RequirePackage[table, svgnames]{xcolor} %Beamer Has This by Default
 \RequirePackage[most]{tcolorbox} %Customized Box. Must Load after xcolor
 \RequirePackage{mathtools} %Customize Math Symbols and Theorems
 \RequirePackage{amsthm, thmtools, thm-restate} %Better Theorems
 % \RiquirePackage{amsmath} %Loaded by mathtools
-% \RequirePackage{amssymb} %Conflict with Fonts
-\RequirePackage{../../Formats/Fonts} %Must Load after tcolorbox and amsthm
+\RequirePackage{amssymb} %Conflict with Fonts
+% \RequirePackage{../../Formats/Fonts} %Must Load after tcolorbox and amsthm
 % \let\openbox\undefined %Fix Some Font Issues
-\RequirePackage{bm} %Boldface Math, Load after Other Math Font Packages
 \RequirePackage{mleftright} %Fixes Some Math Spacing Issues
 \RequirePackage{siunitx}
+\RequirePackage{bm} %Boldface Math, Load after Other Math Font Packages
 \RequirePackage{microtype} %Better Font Spacing
+\RequirePackage{fontawesome5} %
 
 %% Table Packages
 \RequirePackage{tabularx} %Including Tabular with More Space Option
-\RequirePackage{colortbl} %Package to Use Color in Tables
+% \RequirePackage{colortbl} %Package to Use Color in Tables. Replaced by table option of xcolor
 \RequirePackage{multirow} %Package to Use Multirow in Tables
 \RequirePackage{multicol} %Package to Use Multicols
 \RequirePackage{array} %Math and More Spacing Support in Tables
 
 %% Graphics Packages
-\RequirePackage{epstopdf} %Package to Convert eps to pdf in pdfLatex
+\RequirePackage{epstopdf} %Package to Convert EPS to PDF in PDFLaTeX
 \RequirePackage{transparent} %Transparent Images
 \RequirePackage{graphicx} %Graphics Backend with key-value Arguments
 \RequirePackage[export]{adjustbox} %More Arguments for includegraphics
-\RequirePackage{subcaption} %Package to Use Subfigure
+\RequirePackage[caption=false, font=footnotesize]{subfig} % IEEE uses subfig instead of subcaption
+
+%% IEEE Figure Style
+% \makeatletter
+% \let\MYcaption\@makecaption
+% \makeatother
+
+% \RequirePackage[font=footnotesize]{subcaption}
+
+% \makeatletter
+% \let\@makecaption\MYcaption
+% \makeatother
 
 %% Code Packages
 % \RequirePackage{listings} %Loaded by tcolorbox and also no need of minted.
@@ -43,9 +56,9 @@
 % \RequirePackage{calc} %Package of Calculation in Latex
 % \RequirePackage{rotating} %Package to Rotate Objects
 % \RequirePackage{pgf, tikz} %Package to Draw Figures.
-% \RequirePackage{keyval}
-\RequirePackage{orcidlink}
-\RequirePackage{fontawesome}
+% \RequirePackage{keyval} %Package to Enable Key-val syntex
 \RequirePackage{hyperref} %Beamer Has This by Default.
+\RequirePackage{bookmark}
+\RequirePackage{orcidlink}
 \RequirePackage[capitalise]{cleveref} %Must Load after others. Conflict with Beamer
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

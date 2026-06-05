@@ -51,14 +51,15 @@
 % \RequirePackage{amssymb} %Conflict with Fonts package
 \RequirePackage{../../Formats/Fonts} %Set Fonts. Must Load after tcolorbox
 % \let\openbox\undefined %Fix Some Font Issues
-\RequirePackage{bm} %Boldface Math, Load after Other Math Font Packages
 \RequirePackage{mleftright} %Fixes Some Annoying Spacing Issues
 \RequirePackage{siunitx}
+\RequirePackage{bm} %Boldface Math, Load after Other Math Font Packages
 \RequirePackage{microtype} %Better Font Spacing
+\RequirePackage{fontawesome5} %
 
 %% Table Packages
 \RequirePackage{tabularx} %Including Tabular with More Space Option
-\RequirePackage{colortbl} %Package to Use Color in Tables
+% \RequirePackage{colortbl} %Package to Use Color in Tables
 \RequirePackage{multirow} %Package to Use Multirow in Tables
 \RequirePackage{multicol} %Package to Use Multicols
 \RequirePackage{array} %Math and More Spacing Support in Tables
@@ -68,7 +69,7 @@
 \RequirePackage{transparent} %Transparent Images
 % \RequirePackage{graphicx} %Graphics Backend with key-value Arguments
 \RequirePackage[export]{adjustbox} %More Arguments for includegraphics
-\RequirePackage{subcaption} %Package to Use Subfigure
+\RequirePackage[caption=false, font=footnotesize]{subfig} % IEEE uses subfig instead of subcaption
 
 %% Code Packages
 % \RequirePackage{listings} %Loaded by tcolorbox and hence no need of minted.
@@ -81,9 +82,9 @@
 % \RequirePackage{rotating} %Package to Rotate Objects
 % \RequirePackage{pgf, tikz} %Package to Draw Figures.
 % \RequirePackage{keyval}
-\RequirePackage{orcidlink}
-\RequirePackage{fontawesome}
 % \RequirePackage{hyperref} %Beamer Has This by Default.
+\RequirePackage{bookmark}
+\RequirePackage{orcidlink}
 % \RequirePackage[capitalise]{cleveref} %Must Load at the end. Conflict with Beamer
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
