@@ -1,3 +1,32 @@
 .DS_Store
 __MACOSX/
 ._*
+
+# LaTeX auxiliary and build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.loa
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+*-eps-converted-to.pdf
+_minted-*/
+
+# Rendered example outputs
+Page.pdf
+Slides.pdf

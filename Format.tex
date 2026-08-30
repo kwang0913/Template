@@ -1,8 +1,8 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Packages to Load
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Packages to Load
 %% Text and Math Environment Packages
 \RequirePackage{csquotes} %Package to Facilities Quotations
-% \RequirePackage[backend=biber, style=ieee, sorting=ynt]{biblatex} % Conflict with IEEE reference formating
-\RequirePackage[noadjust]{cite} % IEEE uses this
+\RequirePackage[backend=biber, style=ieee, sorting=ynt]{biblatex} % Conflict with IEEE reference formating
+% \RequirePackage[noadjust]{cite} % IEEE uses this
 % \RequirePackage[english]{babel} % Do not use with IEEE, causing wrong figure naming
 % \RequirePackage[utf8]{inputenc} %utf8 Support. Preloaded in Distribution
 \RequirePackage[T1]{fontenc} %Better Font Encoding for T1 Type Font
@@ -10,15 +10,16 @@
 \RequirePackage[table, svgnames]{xcolor} %Beamer Has This by Default
 \RequirePackage[most]{tcolorbox} %Customized Box. Must Load after xcolor
 \RequirePackage{mathtools} %Customize Math Symbols and Theorems
-\RequirePackage{amsthm, thmtools, thm-restate} %Better Theorems
+\RequirePackage{amsthm} %Theorem environments
 % \RiquirePackage{amsmath} %Loaded by mathtools
 \RequirePackage{amssymb} %Conflict with Fonts
-% \RequirePackage{../../Formats/Fonts} %Must Load after tcolorbox and amsthm
+\RequirePackage{Fonts} %Must Load after tcolorbox and amsthm
 % \let\openbox\undefined %Fix Some Font Issues
 \RequirePackage{mleftright} %Fixes Some Math Spacing Issues
 \RequirePackage{siunitx}
 \RequirePackage{bm} %Boldface Math, Load after Other Math Font Packages
 \RequirePackage{microtype} %Better Font Spacing
+\RequirePackage[normalem]{ulem} %Underlining and strikeout support
 \RequirePackage{fontawesome5} %
 
 %% Table Packages

@@ -1,21 +1,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Rutgers Beamer Class File
 %% Author: Kailong Wang
-%% Description: This file creates a custom beamer class for the Rutgers University, the State University of New Jersey.
+%% Description: This file creates a custom beamer class for Rutgers University.
 %% Original Template: https://www.overleaf.com/latex/templates/template-beamer-lepten-ufsc/vjdrghyjyvrp
 %% Color Profile based on the instruction from: http://identity.rutgers.edu/about-identity/colors
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{../../Formats/RU}[2023/11/16 v0.1.1 Rutgers template beamer]
+\ProvidesClass{RU}[2026/08/30 v0.2 Rutgers template beamer]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessOptions\relax
 \LoadClass[
     compress,
     xcolor={
-        % dvipsnames,
         svgnames,
         },
     notheorems,
@@ -46,15 +45,16 @@
 % \RequirePackage[svgnames]{xcolor} %Beamer Has This by Default
 \RequirePackage[most]{tcolorbox} %Customized Box. Must Load after xcolor
 \RequirePackage{mathtools} %Customize Math Symbols and Theorems
-\RequirePackage{amsthm, thmtools, thm-restate} %Better Theorems
+\RequirePackage{amsthm} %Theorem environments
 % \RiquirePackage{amsmath} %Loaded by mathtools
 % \RequirePackage{amssymb} %Conflict with Fonts package
-\RequirePackage{../../Formats/Fonts} %Set Fonts. Must Load after tcolorbox
+\RequirePackage{Fonts} %Set Fonts. Must Load after tcolorbox
 % \let\openbox\undefined %Fix Some Font Issues
 \RequirePackage{mleftright} %Fixes Some Annoying Spacing Issues
 \RequirePackage{siunitx}
 \RequirePackage{bm} %Boldface Math, Load after Other Math Font Packages
 \RequirePackage{microtype} %Better Font Spacing
+\RequirePackage[normalem]{ulem} %Underlining and strikeout support
 \RequirePackage{fontawesome5} %
 
 %% Table Packages
@@ -88,14 +88,6 @@
 % \RequirePackage[capitalise]{cleveref} %Must Load at the end. Conflict with Beamer
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Putting the background image in the frames
-\usebackgroundtemplate{
-\parbox[c][\paperheight][c]{\paperwidth}{\centering\transparent{0.1}\includegraphics[height=0.8\paperheight]{RULogos/RU_SHIELD_BLACK.eps}}
-}
-
-% \logo{\includegraphics[scale=0.075]{../formats/RULogos/RU_SHIELD_CMYK_RED.eps}}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Header and foot
 \setbeamercolor*{section in head/foot}{fg=RUred}
 % \setbeamercolor{subsection in head/foot}{bg=RUgray, fg=white}
@@ -109,15 +101,18 @@
 % Headline style
 \setbeamertemplate{headline}{%
 \begin{minipage}[c][0.09\paperheight]{\paperwidth}
-    \begin{minipage}{0.25\paperwidth}
-        ~\includegraphics[height=0.081\paperheight]{RULogos/RU_SHIELD_CMYK_RED.eps}
-    \end{minipage}
-    \begin{minipage}{0.75\paperwidth}
-        \insertnavigation{0.75\paperwidth}
+    \begin{minipage}{0.06\paperwidth}
+        \centering
+        \includegraphics[height=0.081\paperheight]{RULogos/Rutgers/Rutgers/Vertical/EPS/RUTGERS_V_RED_BLACK_CMYK.eps}
+    \end{minipage}%
+    \begin{minipage}{0.94\paperwidth}
+        \insertnavigation{0.94\paperwidth}
     \end{minipage}
 \end{minipage}
 \color{RUred}\rule{\paperwidth}{1pt}
 }
+
+\setbeamertemplate{navigation symbols}{}
 
 % footline style
 \defbeamertemplate*{footline}{infolines theme}{%
@@ -126,16 +121,13 @@
 \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
 \usebeamerfont{author in head/foot}\insertshortauthor
 \end{beamercolorbox}%
-
 \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.25ex,dp=1ex,center]{institute in head/foot}%
 \usebeamerfont{institute in head/foot}\insertshortinstitute
 \end{beamercolorbox}%
-
 \begin{beamercolorbox}[wd=.45\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
 \usebeamerfont{title in head/foot}\insertshorttitle
 \end{beamercolorbox}%
-
-\begin{beamercolorbox}[wd=.25\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+\begin{beamercolorbox}[wd=.245\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
 \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{4ex}
 \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
 \end{beamercolorbox}
@@ -173,19 +165,18 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%% Section Frame
+\setbeamertemplate{section page}{
+    \begin{beamercolorbox}[center]{section title}
+        \usebeamerfont{section title}
+        \insertsection\par
+    \end{beamercolorbox}
+}
+
 \AtBeginSection[]{
     \begin{frame}
-    \vfill
-    \centering
-    \begin{beamercolorbox}[
-        % sep=8pt,
-        center,
-        % shadow=true,
-        % rounded=true,
-    ]{title}
-    \usebeamerfont{title}\insertsectionhead\par%
-    \end{beamercolorbox}
-    \vfill
+        \sectionpage
     \end{frame}
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setbeamerfont{footnote}{size=\tiny}

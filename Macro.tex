@@ -9,40 +9,40 @@
 \DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
 
 %%%% math operators naming
-\DeclareMathOperator*{\argmax}{{argmax}}
-\DeclareMathOperator*{\argmin}{{argmin}}
-\DeclareMathOperator{\tr}{{tr}}
-\DeclareMathOperator{\eig}{{eig}}
-\DeclareMathOperator{\sgn}{{sgn}}
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\eig}{eig}
+\DeclareMathOperator{\sgn}{sgn}
 % \let\det\relax % "Undefine" \det
-% \DeclareMathOperator{\det}{{det}} % already defined in mathtools
-\DeclareMathOperator{\diag}{{diag}}
-\DeclareMathOperator{\rank}{{rank}}
-\DeclareMathOperator{\Vol}{{Vol}}   % volume
-\DeclareMathOperator{\Surf}{{Surf}} % surface area
-\DeclareMathOperator{\dom}{{dom}}
-\DeclareMathOperator{\aff}{{aff}}
-\DeclareMathOperator{\dist}{{dist}}
-\DeclareMathOperator{\epi}{{epi}}
-\DeclareMathOperator{\cl}{{cl}}
-\DeclareMathOperator{\ri}{{ri}}
-\DeclareMathOperator{\im}{{im}}
-\DeclareMathOperator{\st}{{S.T.}}
-\DeclareMathOperator{\prox}{{prox}}
-\DeclareMathOperator{\proj}{{proj}}
-\DeclareMathOperator{\rect}{{rect}}
+% \DeclareMathOperator{\det}{det} % already defined in mathtools
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Vol}{Vol}   % volume
+\DeclareMathOperator{\Surf}{Surf} % surface area
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\epi}{epi}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\ri}{ri}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\st}{S.T.}
+\DeclareMathOperator{\prox}{prox}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\rect}{rect}
 
 %%%% Transforms! -- requires mathtools package
-\newcommand*{\LapTrans}{\;\xleftrightarrow{\mathcal{L}}\;}
-\newcommand*{\ZTrans}{\;\xleftrightarrow{\mathcal{Z}}\;}
-\newcommand*{\CTFS}{\;\xleftrightarrow{\textnormal{CTFS}}\;}
-\newcommand*{\CTFT}{\;\xleftrightarrow{\textnormal{CTFT}}\;}
-\newcommand*{\DTFS}{\;\xleftrightarrow{\textnormal{DTFS}}\;}
-\newcommand*{\DTFT}{\;\;\xleftrightarrow{\textnormal{DTFT}}\;}
+\newcommand*{\LapTrans}{\xleftrightarrow{\mathcal{L}}}
+\newcommand*{\ZTrans}{\xleftrightarrow{\mathcal{Z}}}
+\newcommand*{\CTFS}{\xleftrightarrow{\mathrm{CTFS}}}
+\newcommand*{\CTFT}{\xleftrightarrow{\mathrm{CTFT}}}
+\newcommand*{\DTFS}{\xleftrightarrow{\mathrm{DTFS}}}
+\newcommand*{\DTFT}{\xleftrightarrow{\mathrm{DTFT}}}
 
 %%%% vector font
 \let\vec\relax
-\DeclareMathOperator{\vec}{{vec}}
+\DeclareMathOperator{\vec}{vec}
 \let\oldcomplement\complement
 \renewcommand*{\complement}{\!^{\mathsf{c}}}
 % \newcommand*{\trn}{\!^{\!\intercal}}
@@ -53,24 +53,26 @@
 \newcommand*{\inv}{\!^{-1}}
 
 %%%% number systems
-\DeclareMathOperator{\R}{\mathbb{R}}
-\DeclareMathOperator{\C}{\mathbb{C}}
-\DeclareMathOperator{\N}{\mathbb{N}}
-\DeclareMathOperator{\Z}{\mathbb{Z}}
-\DeclareMathOperator{\F}{\mathbb{F}}
-\DeclareMathOperator{\Q}{\mathbb{Q}}
+\newcommand*{\R}{\mathbb{R}}
+\newcommand*{\C}{\mathbb{C}}
+\newcommand*{\N}{\mathbb{N}}
+\newcommand*{\Z}{\mathbb{Z}}
+\newcommand*{\F}{\mathbb{F}}
+\newcommand*{\Q}{\mathbb{Q}}
 
 %%%% STATISTICS AND PROBABILITY
-\DeclareMathOperator{\Var}{{Var}}
-\DeclareMathOperator{\Cov}{{Cov}}
-\DeclareMathOperator{\Corr}{{Corr}}
-\DeclareMathOperator{\MSE}{{MSE}}
-\DeclareMathOperator{\MSD}{{MSD}}
-\DeclareMathOperator{\NSD}{{NSD}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator{\MSE}{MSE}
+\DeclareMathOperator{\MSD}{MSD}
+\DeclareMathOperator{\NSD}{NSD}
 
 \newcommand*{\E}[1]{\mathbb{E}\bracks*{#1}}
 \newcommand*{\condE}[2]{\mathbb{E}\bracks*{#1 \mid #2}}
-\renewcommand*{\P}[1]{\mathbb{P}\parens*{#1}}
+\let\pilcrow\P % Preserve LaTeX's paragraph symbol before redefining \P.
+\newcommand*{\Prob}[1]{\mathbb{P}\parens*{#1}}
+\renewcommand*{\P}{\Prob} % Backward-compatible probability notation.
 \newcommand*{\condP}[2]{\mathbb{P}\parens*{#1 \mid #2}}
 
 \DeclareMathOperator{\Berv}{\mathsf{Ber}}
@@ -92,14 +94,14 @@
 %%%% Special norms and linear algebra stuff
 \newcommand*{\subgnorm}[1]{\norm*{#1}_{\psi_2}}
 \newcommand*{\subenorm}[1]{\norm*{#1}_{\psi_1}}
-\newcommand*{\frobnorm}[1]{\norm*{#1}_{\textnormal{F}}}
-\newcommand*{\opnorm}[1]{\norm*{#1}_{\textnormal{Op}}}
-\newcommand*{\lipnorm}[1]{\norm*{#1}_{\textnormal{Lip}}}
+\newcommand*{\frobnorm}[1]{\norm*{#1}_{\mathrm{F}}}
+\newcommand*{\opnorm}[1]{\norm*{#1}_{\mathrm{op}}}
+\newcommand*{\lipnorm}[1]{\norm*{#1}_{\mathrm{Lip}}}
 
 %%%% Some Abbreviations
 \newcommand*{\diff}{\mathop{}\!\mathrm{d}}
 \newcommand*{\set}[1]{\braces*{\,#1\,}}
-\newcommand*{\iidsim}{\stackrel{\textnormal{i.i.d.}}{\sim}}
+\newcommand*{\iidsim}{\overset{\mathrm{i.i.d.}}{\sim}}
 \newcommand*{\myrule}{\rule{1.5in}{0.1mm}}
 
 %%%% CVPR ABBREVIATIONS
@@ -124,7 +126,7 @@
 \makeatother
 
 %%%% Trigeonometric
-\DeclareMathOperator{\sinc}{{sinc}}
+\DeclareMathOperator{\sinc}{sinc}
 
 %%%% Algorithm
 \renewcommand{\algorithmicrequire}{\textbf{Input:}}
